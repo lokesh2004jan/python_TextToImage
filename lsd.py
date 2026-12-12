@@ -9,8 +9,7 @@ class Gemini:
     def __init__(self):
         # Put your NEW Gemini API key here
         self.api_key = "AQ.Ab8RN6Lh4jzpf6OKNR8ZTLQwxd1UKYIY-fDZKjHd1JZJaBcF2Q"
-
-        self.model = "gemini-2.5-flash"
+        self.model = "gemini-3.5-flash-lite"
 
     def prompt(self, question):
 
