@@ -3,21 +3,36 @@ import urllib.request
 import urllib.error
 import json
 
+
 class Gemini:
+
     def __init__(self):
+        # Put your NEW Gemini API key here
         self.api_key = "AQ.Ab8RN6Lh4jzpf6OKNR8ZTLQwxd1UKYIY-fDZKjHd1JZJaBcF2Q"
+
         self.model = "gemini-2.5-flash"
 
     def prompt(self, question):
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"
+
+        if not isinstance(question, str) or not question.strip():
+            return "Error: Please enter a valid question."
+
+        url = (
+            f"https://generativelanguage.googleapis.com/"
+            f"v1beta/models/{self.model}:generateContent"
+        )
 
         data = {
-            "contents": [{"parts": [{"text": question}]}]
+            "contents": [
+                {
+                    "parts": [{"text": question}]
+                }
+            ]
         }
 
         req = urllib.request.Request(
             url,
-            data=json.dumps(data).encode(),
+            data=json.dumps(data).encode("utf-8"),
             headers={
                 "Content-Type": "application/json",
                 "x-goog-api-key": self.api_key
@@ -25,12 +40,14 @@ class Gemini:
         )
 
         try:
-            response = urllib.request.urlopen(req)
-            result = json.loads(response.read().decode())
+            with urllib.request.urlopen(req, timeout=30) as response:
+                result = json.loads(response.read().decode("utf-8"))
+
             return result["candidates"][0]["content"]["parts"][0]["text"]
 
         except urllib.error.HTTPError as e:
-            return e.code, e.read().decode()
+            error = e.read().decode("utf-8")
+            return f"API Error {e.code}: {error}"
 
         except Exception as e:
-            return str(e)
+            return f"Error: {e}"
