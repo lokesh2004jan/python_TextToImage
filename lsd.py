@@ -4,7 +4,7 @@ import json
 
 class Gemini:
     def __init__(self):
-        self.api_key = "AQ.Ab8RN6LEXC9thKMEbamjJbCBKW5EhsGM4730bGscukQrBo7HkA"
+        self.api_key = "AQ.Ab8RN6LxeHRZ7JyGnzj3YqSuXLNf_STnPTlS85mEy4YiOG_rwA"
         self.model = "gemini-2.5-flash"
 
     def prompt(self, question):
