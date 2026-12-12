@@ -1,5 +1,6 @@
 
 import urllib.request
+import urllib.error
 import json
 
 class Gemini:
@@ -11,25 +12,25 @@ class Gemini:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"
 
         data = {
-            "contents": [
-                {"parts": [{"text": question}]}
-            ]
+            "contents": [{"parts": [{"text": question}]}]
         }
 
         req = urllib.request.Request(
             url,
-            data=json.dumps(data).encode("utf-8"),
+            data=json.dumps(data).encode(),
             headers={
                 "Content-Type": "application/json",
                 "x-goog-api-key": self.api_key
-            },
-            method="POST"
+            }
         )
 
         try:
             response = urllib.request.urlopen(req)
-            result = json.loads(response.read().decode("utf-8"))
+            result = json.loads(response.read().decode())
             return result["candidates"][0]["content"]["parts"][0]["text"]
+
+        except urllib.error.HTTPError as e:
+            return e.code, e.read().decode()
 
         except Exception as e:
             return str(e)
